@@ -57,7 +57,7 @@ function desenhar(painel, d, filtros) {
       ${kpi({ rotulo: "Pacientes atendidos", valor: fmtNum(ind.total), nota: esc(d.descricao), ic: "paciente" })}
       ${kpi({ rotulo: "Pacientes redirecionados", valor: fmtNum(ind.redirecionados), nota: `${fmtPct(ind.total ? (ind.redirecionados / ind.total) * 100 : null)} do total`, ic: "setas", cor: "azul" })}
       ${kpi({ rotulo: "Poderiam ser atendidos em menor complexidade", valor: fmtNum(ind.menorComplexidade), nota: "Direcionados para unidade de menor complexidade", ic: "alvo", cor: "positivo" })}
-      ${kpi({ rotulo: "Otimização dos encaminhamentos", valor: fmtPct(ind.otimizacaoPct), nota: `Das ${fmtNum(ind.chegadasAltaComplexidade)} chegadas em UPA/hospital`, ic: "otimizacao", cor: "positivo", titulo: "Percentual dos pacientes que chegaram em UPA ou hospital e foram direcionados a um nível de menor complexidade" })}
+      ${kpi({ rotulo: "Direcionamento a menor complexidade", valor: fmtPct(ind.otimizacaoPct), nota: `Das ${fmtNum(ind.chegadasAltaComplexidade)} chegadas em UPA/hospital`, ic: "otimizacao", cor: "positivo", titulo: "Percentual dos pacientes que chegaram em UPA ou hospital e foram direcionados a um nível de menor complexidade" })}
       ${kpi({ rotulo: "Encaminhamentos para UBS", valor: fmtNum(ind.porDestino.UBS), ic: "UBS" })}
       ${kpi({ rotulo: "Encaminhamentos para UPA", valor: fmtNum(ind.porDestino.UPA), ic: "UPA", cor: "azul" })}
       ${kpi({ rotulo: "Encaminhamentos para hospitais", valor: fmtNum(ind.porDestino.HOSPITAL), nota: outros ? `+ ${fmtNum(outros)} para serviço de emergência` : "", ic: "HOSPITAL" })}
@@ -80,7 +80,7 @@ function desenhar(painel, d, filtros) {
       <div class="card"><div class="card-cab"><div><h3>Pacientes direcionados corretamente</h3><p>Entre os desfechos registrados: atendidos no destino sem precisar de reencaminhamento</p></div>
         <span class="tag tag-ok">${fmtPct(ind.desfecho.pct)}</span></div>
         ${ind.desfecho.conhecidos ? '<div class="grafico"><canvas id="g-corretos"></canvas></div>' : vazio("Nenhum desfecho registrado ainda", "Registre o resultado dos atendimentos no Histórico.")}</div>
-      <div class="card"><div class="card-cab"><div><h3>Evolução da otimização</h3><p>% de chegadas em UPA/hospital direcionadas a menor complexidade</p></div></div>
+      <div class="card"><div class="card-cab"><div><h3>Evolução do direcionamento</h3><p>% de chegadas em UPA/hospital direcionadas a menor complexidade</p></div></div>
         ${ind.chegadasAltaComplexidade ? '<div class="grafico"><canvas id="g-otimizacao"></canvas></div>' : vazio("Sem chegadas em UPA/hospital no período")}</div>
     </div>`;
 
@@ -139,5 +139,5 @@ function desenhar(painel, d, filtros) {
     options: { scales: { ...eixos((v) => `${v}%`), y: { ...eixos().y, max: 100, ticks: { callback: (v) => `${v}%` } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => fmtPct(c.parsed.y) } } } },
   });
   if (ind.desfecho.conhecidos) linhaPct("#g-corretos", "corretosPct", CORES.positivo, "Direcionados corretamente");
-  if (ind.chegadasAltaComplexidade) linhaPct("#g-otimizacao", "otimizacaoPct", CORES.azul, "Otimização");
+  if (ind.chegadasAltaComplexidade) linhaPct("#g-otimizacao", "otimizacaoPct", CORES.azul, "Menor complexidade");
 }

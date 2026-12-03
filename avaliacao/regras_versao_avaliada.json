@@ -1,0 +1,205 @@
+{
+  "gerado_em": "2026-12-03T23:00:18.682Z",
+  "fonte": "assets/js/core/triagem.js",
+  "sha256_fonte": "88867b3251357f726b79732e64956358a95cd11846c30eb11f13ff1a49263073",
+  "observacao": "Regras herdadas da versão inicial do site. Não derivam de protocolo clínico formal e não foram revisadas por profissionais de saúde.",
+  "regras_encaminhamento": {
+    "total": 60,
+    "por_nivel": {
+      "primaria": 21,
+      "secundaria": 20,
+      "terciaria": 19
+    },
+    "termos": {
+      "primaria": [
+        "resfriado",
+        "dor de garganta",
+        "diarreia leve",
+        "cefaleia tensional",
+        "gripe",
+        "infecção urinária simples",
+        "febre baixa",
+        "hipertensão leve",
+        "diabetes tipo 2 controlado",
+        "alergias respiratórias leves",
+        "pequenas feridas",
+        "cortes",
+        "dor muscular",
+        "verminoses",
+        "vacinação",
+        "planejamento familiar",
+        "ansiedade leve",
+        "conjuntivite",
+        "gastrite leve",
+        "otite externa",
+        "insônia leve"
+      ],
+      "secundaria": [
+        "apendicite",
+        "pneumonia",
+        "depressão moderada",
+        "endometriose",
+        "diabetes tipo 2 descontrolado",
+        "hipertensão severa",
+        "insuficiência cardíaca leve",
+        "cálculo renal",
+        "hérnia de disco",
+        "asma grave",
+        "lúpus leve",
+        "distúrbios de tireoide",
+        "refluxo crônico",
+        "catarata",
+        "toc moderado",
+        "obesidade mórbida",
+        "doença de crohn",
+        "transtornos alimentares",
+        "insuficiência venosa crônica",
+        "dst avançada"
+      ],
+      "terciaria": [
+        "transplante de órgãos",
+        "câncer",
+        "avc agudo",
+        "infarto",
+        "insuficiência renal",
+        "lesões graves",
+        "cirurgias cardíacas",
+        "transtornos psiquiátricos graves",
+        "sepse",
+        "grandes queimaduras",
+        "dpoc grave",
+        "hemorragias internas",
+        "lesão medular",
+        "meningite bacteriana",
+        "neuropatias severas",
+        "aids avançada",
+        "cirurgias ortopédicas complexas",
+        "cirrose descompensada",
+        "cuidados paliativos"
+      ]
+    }
+  },
+  "sinais_de_alerta": [
+    {
+      "id": "dor_toracica",
+      "rotulo": "Dor torácica",
+      "padroes": [
+        "\\b(dor|dores|aperto|pontada|pressao|queimacao)( forte| muito forte| intensa)? (no|do|na|em) peito\\b",
+        "\\bpeito (doi|doendo|apertado|apertando)\\b",
+        "\\bdor toracica\\b",
+        "\\bangina\\b"
+      ]
+    },
+    {
+      "id": "dificuldade_respiratoria",
+      "rotulo": "Dificuldade respiratória",
+      "padroes": [
+        "\\bfalta de ar\\b",
+        "\\b(dificuldade|dificil|custando) (de |pra |para |p )?respirar\\b",
+        "\\b(nao|n) (consigo|consegue|esta conseguindo|ta conseguindo) respirar\\b",
+        "\\bsem ar\\b",
+        "\\bdispneia\\b",
+        "\\bcansaco (pra|para) respirar\\b",
+        "\\bsufoc",
+        "\\brespiracao (dificil|curta|ofegante)\\b",
+        "\\bdificuldade respiratoria\\b"
+      ]
+    },
+    {
+      "id": "sinais_avc",
+      "rotulo": "Possíveis sinais de AVC",
+      "padroes": [
+        "\\bboca torta\\b",
+        "\\bfala (enrolada|arrastada|embolada)\\b",
+        "\\b(fraqueza|dormencia|formigamento) (de|em|no|na) (um|uma|so um|so uma) (lado|braco|perna)\\b",
+        "\\bperdeu (a )?forca\\b",
+        "\\bderrame\\b",
+        "\\bavc\\b",
+        "\\brosto (torto|caido)\\b"
+      ]
+    },
+    {
+      "id": "rebaixamento_consciencia",
+      "rotulo": "Desmaio / alteração de consciência",
+      "padroes": [
+        "\\bdesmai",
+        "\\bperdeu (a )?(consciencia|os sentidos)\\b",
+        "\\bdesacordad",
+        "\\binconsciente\\b",
+        "\\bnao (responde|acorda)\\b",
+        "\\bsincope\\b",
+        "\\bconfus[ao] mental\\b"
+      ]
+    },
+    {
+      "id": "convulsao",
+      "rotulo": "Convulsão",
+      "padroes": [
+        "\\bconvuls",
+        "\\bataque epileptico\\b",
+        "\\bcrise epileptica\\b"
+      ]
+    },
+    {
+      "id": "hemorragia",
+      "rotulo": "Sangramento importante",
+      "padroes": [
+        "\\bsangramento (intenso|forte|grande|abundante)\\b",
+        "\\bhemorragia",
+        "\\b(vomitando|vomito|vomitou|tossindo|tosse) (com )?sangue\\b",
+        "\\bsangue (nas|na) (fezes|urina)\\b",
+        "\\bsangrando muito\\b",
+        "\\bfezes pretas\\b"
+      ]
+    },
+    {
+      "id": "trauma_grave",
+      "rotulo": "Trauma / acidente grave",
+      "padroes": [
+        "\\batropel",
+        "\\bacidente (de carro|de moto|de transito|grave)\\b",
+        "\\bqueda de altura\\b",
+        "\\b(baleado|tiro|esfaquead|facada)\\b",
+        "\\bqueimadura (grave|extensa|grande)\\b",
+        "\\bgrandes queimaduras\\b"
+      ]
+    },
+    {
+      "id": "anafilaxia",
+      "rotulo": "Reação alérgica grave",
+      "padroes": [
+        "\\bgarganta fechando\\b",
+        "\\b(inchaco|inchada|inchado) (na|no|da|do) (boca|lingua|labio|labios|rosto|garganta|olho|olhos)\\b",
+        "\\banafila"
+      ]
+    },
+    {
+      "id": "risco_suicidio",
+      "rotulo": "Risco de autoagressão",
+      "padroes": [
+        "\\bsuicid",
+        "\\bse matar\\b",
+        "\\b(me|se) machucar de proposito\\b",
+        "\\bquero morrer\\b",
+        "\\bquer morrer\\b",
+        "\\btirar (a )?(propria )?vida\\b"
+      ]
+    },
+    {
+      "id": "intoxicacao",
+      "rotulo": "Intoxicação / envenenamento",
+      "padroes": [
+        "\\benvenen",
+        "\\bintoxica",
+        "\\boverdose\\b",
+        "\\btomou (muitos|varios|um monte de) (remedios|comprimidos)\\b"
+      ]
+    }
+  ],
+  "logica_de_decisao": [
+    "1. Sinal de alerta não negado (até 3 palavras antes) → emergência.",
+    "2. Termos das regras: vale o nível de maior complexidade encontrado.",
+    "3. Nenhuma correspondência → 'indefinido'. Na página pública: resposta de incerteza (antes: UBS por padrão).",
+    "O texto é normalizado (minúsculas, sem acentos e pontuação) e erros de digitação de 1 letra são corrigidos para um vocabulário fixo."
+  ]
+}

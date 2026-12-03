@@ -1,0 +1,7 @@
+Regras que reconhecem o próprio termo no nível cadastrado: 57/60
+Regras elevadas a emergência por um alerta (prioridade dos alertas): 3/60
+Regras nunca reconhecidas: 0/60
+Divergências:
+- "avc agudo" [terciaria] → emergencia
+- "grandes queimaduras" [terciaria] → emergencia
+- "hemorragias internas" [terciaria] → emergencia

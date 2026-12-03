@@ -1,7 +1,7 @@
 // Função serverless: criação de usuários pelo administrador.
 // Usa a SERVICE ROLE KEY, que existe somente no servidor (o Supabase a injeta
 // automaticamente nas Edge Functions) e nunca vai para o navegador.
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import { cors, json, usuarioDaRequisicao } from "../_shared/comum.ts";
 
 const PAPEIS = ["admin", "gestor", "profissional"];

@@ -7,7 +7,7 @@ export const subtitulo = "Cadastro de usuários e perfis de acesso";
 
 const DESC_PAPEL = {
   admin: "Indicadores gerais, configurações, usuários e relatórios",
-  gestor: "Otimização, economia, encaminhamentos e relatórios",
+  gestor: "Fluxo da rede, estimativas, encaminhamentos e relatórios",
   profissional: "Novo atendimento, fluxo e histórico da sua unidade",
 };
 

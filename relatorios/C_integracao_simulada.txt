@@ -1,0 +1,22 @@
+Gemini API respondeu 500
+Gemini API respondeu 429
+✔ IA desligada no servidor: responde 503 e não envia nada à IA (20.75514ms)
+✔ sem chave configurada: 503 ia_nao_configurada (0.630626ms)
+✔ relato com CPF é recusado antes de qualquer envio à IA (0.841318ms)
+✔ entrada inválida: corpo malformado, relato curto e método errado (1.498062ms)
+✔ resposta válida: envia só o relato e mantém apenas termos com trecho no relato (1.727574ms)
+✔ IA indisponível (erro 500): 502 ia_indisponivel (1.702345ms)
+✔ cota excedida (429): 502 ia_cota_excedida (0.861342ms)
+✔ falha de rede ou tempo esgotado: 502 ia_indisponivel (0.566197ms)
+✔ resposta da IA fora do formato: 502 ia_resposta_invalida (0.781902ms)
+✔ resposta inesperada (campos ausentes): nenhuma informação inventada (0.774681ms)
+✔ limite de 8 chamadas por minuto por IP (1.874573ms)
+✔ IA simulada tenta mudar o destino com um termo de outra regra: o motor não aceita (9.596311ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.556751

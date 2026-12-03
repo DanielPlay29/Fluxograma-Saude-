@@ -139,7 +139,7 @@ export async function render(el, ctx) {
     }
     if (!ctx.ativo()) return;
     estado.relatoInterpretado = relato;
-    estado.rec = recomendar({ relato, interpretacao: estado.interpretacao, regras });
+    estado.rec = recomendar({ relato, interpretacao: estado.interpretacao, regras, fonteInterpretacao: estado.fonte });
     desenharInterpretacao(falhaIA);
     desenharDecisao();
     passo(3);

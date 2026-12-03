@@ -106,11 +106,12 @@ Deno.serve(async (req) => {
       },
     );
   } catch (e) {
-    console.error("Falha de rede com a Gemini API", e);
+    console.error("Falha de rede com a Gemini API", e instanceof Error ? e.name : "erro");
     return json({ erro: "ia_indisponivel" }, 502);
   }
   if (!resp.ok) {
-    console.error("Gemini API respondeu", resp.status, await resp.text());
+    // v1.3: só o código HTTP; o corpo da resposta pode repetir o relato do paciente
+    console.error("Gemini API respondeu", resp.status);
     return json({ erro: resp.status === 429 ? "ia_cota_excedida" : "ia_indisponivel" }, 502);
   }
 
@@ -120,7 +121,7 @@ Deno.serve(async (req) => {
     const texto = corpo?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
     bruto = JSON.parse(texto);
   } catch (e) {
-    console.error("Resposta da IA em formato inesperado", e);
+    console.error("Resposta da IA em formato inesperado");
     return json({ erro: "ia_resposta_invalida" }, 502);
   }
 

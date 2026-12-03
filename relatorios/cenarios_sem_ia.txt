@@ -1,0 +1,2 @@
+40 execuções gravadas em /home/claude/src/proj/Fluxograma-Saude--main/avaliacao/resultados/saida_sem_ia.csv
+Classes do sistema: { EMERGENCIA: 12, INCERTEZA: 20, UBS: 4, UPA: 3, HOSPITAL: 1 }

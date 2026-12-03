@@ -1,0 +1,8 @@
+data: 2026-12-03T20:00:01-03:00
+sha256 triagem.js: 88867b3251357f726b79732e64956358a95cd11846c30eb11f13ff1a49263073
+commit: sem git (ver VERSAO_AVALIADA.md)
+node: v22.23.5
+python: Python 3.13.18
+playwright (python): 1.63.0
+postgres (cliente): psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+sistema: Linux 6.18.44-fc-v1252 x86_64

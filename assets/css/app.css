@@ -27,7 +27,7 @@
   --borda-forte: #cdd6d1;
   --texto: #15231e;
   --texto-2: #4b5b54;
-  --texto-3: #7a8a83;
+  --texto-3: #5f6e68; /* antes #7a8a83 (contraste 3,3:1); agora ≥ 4,9:1 */
   --raio: 14px;
   --raio-sm: 9px;
   --sombra: 0 1px 2px rgba(11, 59, 46, .05), 0 4px 16px rgba(11, 59, 46, .06);
@@ -99,7 +99,7 @@ textarea.entrada { resize: vertical; min-height: 110px; line-height: 1.55; }
 .marca { display: flex; align-items: center; gap: 11px; padding: 6px 8px 22px; color: #fff; text-decoration: none; }
 .marca-logo { width: 38px; height: 38px; flex: none; }
 .marca strong { display: block; font-size: 17px; letter-spacing: -0.02em; }
-.marca small { display: block; font-size: 11px; color: #9cc5b4; font-weight: 600; }
+.marca small { display: block; font-size: 12px; color: #9cc5b4; font-weight: 600; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
 .nav-titulo { font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #77a593; padding: 14px 10px 6px; }
 .nav a {
@@ -312,7 +312,7 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   background: radial-gradient(1200px 600px at -10% 110%, rgba(47, 182, 122, .35), transparent 60%), linear-gradient(160deg, var(--verde-800), var(--verde-950));
 }
 .acesso-arte .marca { padding: 0; }
-.acesso-arte h2 { font-size: clamp(26px, 3vw, 36px); max-width: 520px; letter-spacing: -0.03em; }
+.acesso-arte h2, .acesso-arte .acesso-titulo { font-weight: 800; line-height: 1.15; color: inherit; font-size: clamp(26px, 3vw, 36px); max-width: 520px; letter-spacing: -0.03em; }
 .acesso-arte p { color: #bfe0d2; max-width: 460px; margin-top: 12px; font-size: 15px; }
 .acesso-fluxo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .acesso-fluxo span { padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); font-size: 12.5px; font-weight: 700; }
@@ -321,7 +321,7 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .acesso-caixa { width: min(400px, 100%); display: flex; flex-direction: column; gap: 18px; }
 .acesso-caixa h1 { font-size: 26px; letter-spacing: -0.03em; }
 .acesso-caixa > p { color: var(--texto-2); }
-.link-botao { background: none; border: 0; color: var(--verde-600); font-weight: 700; cursor: pointer; padding: 0; font-size: 13.5px; }
+.link-botao { background: none; border: 0; color: var(--verde-700); font-weight: 700; cursor: pointer; padding: 4px 0; min-height: 24px; font-size: 13.5px; }
 .separador { display: flex; align-items: center; gap: 10px; color: var(--texto-3); font-size: 12px; }
 .separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
 

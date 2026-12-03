@@ -87,6 +87,9 @@ const VOCABULARIO = [
   "gripe", "resfriado", "pneumonia", "infarto", "apendicite", "conjuntivite", "verminoses",
   "gastrite", "insonia", "ansiedade", "cefaleia", "hipertensao", "diabetes", "asma",
   "abdominal", "lombar", "muscular", "torax", "toracica", "dificuldade", "queimadura",
+  // v1.2: sem "queimaduras" no vocabulário, a correção trocava o plural pelo singular
+  // e a regra "grandes queimaduras" (e o alerta correspondente) nunca era reconhecida.
+  "queimaduras",
 ];
 const VOCAB_SET = new Set(VOCABULARIO);
 
@@ -127,6 +130,18 @@ export function prepararTexto(texto) {
 }
 
 const NEGACOES = new Set(["sem", "nega", "negou", "nao", "nenhum", "nenhuma", "ausencia"]);
+
+/**
+ * Posição do termo no texto como PALAVRAS INTEIRAS (aceita plural em -s/-es).
+ * v1.3: antes usava indexOf, e "cortes" casava em "cortesia" e "recortes",
+ * "câncer" em "cancerígeno". Retorna -1 se não encontrar.
+ */
+export function posicaoTermo(texto, termo) {
+  if (!termo) return -1;
+  const esc = termo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`(^|[^a-z0-9])${esc}(?:s|es)?(?=$|[^a-z0-9])`).exec(texto);
+  return m ? m.index + m[1].length : -1;
+}
 
 /** Verifica se as até 3 palavras anteriores à posição contêm negação. */
 function negadoAntes(texto, indice) {
@@ -320,13 +335,17 @@ export function termosDaInterpretacao(interp) {
  * @param {string} p.relato           texto livre
  * @param {object} [p.interpretacao]  saída da IA ou das regras locais
  * @param {Array}  [p.regras]         [{termo, nivel, ativa}] — padrão: regras originais
+ * @param {string} [p.fonteInterpretacao] "ia" quando a interpretação veio da IA. v1.3: termos
+ *        da IA sem correspondência literal no relato viram SUGESTÕES e não definem o destino
+ *        (a IA fica subordinada ao motor de regras); alertas sugeridos pela IA ainda elevam a
+ *        resposta para emergência, pois errar para o lado da cautela é aceitável.
  * Ordem de decisão:
  *  1. Sinal de alerta não negado → avaliação imediata (emergência).
  *  2. Regras de palavras-chave: vale o nível de MAIOR complexidade encontrado
  *     (antes valia o primeiro encontrado, o que podia mandar "infarto e gripe" para a UBS).
  *  3. Sem correspondência → "indefinido": decisão do profissional.
  */
-export function recomendar({ relato, interpretacao = null, regras = null }) {
+export function recomendar({ relato, interpretacao = null, regras = null, fonteInterpretacao = "regras" }) {
   const listaRegras = (regras && regras.length ? regras : regrasOriginaisComoLista()).filter((r) => r.ativa !== false);
   const termos = termosDaInterpretacao(interpretacao);
   const textoBase = prepararTexto(relato);
@@ -344,13 +363,16 @@ export function recomendar({ relato, interpretacao = null, regras = null }) {
   const ativos = alertas.filter((a) => !a.negado);
 
   const correspondencias = [];
+  const sugestoesIA = [];
   for (const r of listaRegras) {
     const termo = normalizar(r.termo);
     if (!termo) continue;
     for (const [fonte, texto] of [["relato", textoBase], ["interpretação", textoTermos]]) {
-      const i = texto.indexOf(termo);
+      const i = posicaoTermo(texto, termo);
       if (i >= 0 && !negadoAntes(texto, i)) {
-        correspondencias.push({ termo: r.termo, nivel: r.nivel, origem: r.origem ?? "original", fonte });
+        const c = { termo: r.termo, nivel: r.nivel, origem: r.origem ?? "original", fonte };
+        if (fonte === "interpretação" && fonteInterpretacao === "ia") sugestoesIA.push(c);
+        else correspondencias.push(c);
         break;
       }
     }
@@ -368,6 +390,9 @@ export function recomendar({ relato, interpretacao = null, regras = null }) {
     const tipo = c.origem === "original" ? "Regra original" : "Regra complementar";
     criterios.push(`${tipo}: "${c.termo}" → ${ROTULO_NIVEL[c.nivel]} (encontrado no ${c.fonte})`);
   }
+  for (const c of sugestoesIA) {
+    criterios.push(`Sugestão da IA, sem correspondência literal no relato: "${c.termo}" → ${ROTULO_NIVEL[c.nivel]} (não usada para definir o destino)`);
+  }
   if (nivel === "indefinido") {
     criterios.push("Nenhuma regra do protocolo corresponde ao relato — o destino depende da avaliação do profissional");
   }
@@ -378,6 +403,7 @@ export function recomendar({ relato, interpretacao = null, regras = null }) {
     alertas,
     criterios,
     correspondencias,
+    sugestoesIA,
   };
 }
 

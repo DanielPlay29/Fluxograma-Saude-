@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="função dos profissionais: mantém itens comprovados pelo relato e monta o resumo técnico" time="0.001152" classname="test"/>
+	<testcase name="função dos profissionais: descarta sintomas, início e intensidade que o relato não contém (anti-invenção)" time="0.000316" classname="test"/>
+	<testcase name="função dos profissionais: trecho parcial de palavra não comprova (ex.: 'ar' dentro de 'barriga')" time="0.000152" classname="test"/>
+	<testcase name="função pública: mantém itens comprovados pelo relato e monta o resumo técnico" time="0.000335" classname="test"/>
+	<testcase name="função pública: descarta sintomas, início e intensidade que o relato não contém (anti-invenção)" time="0.000218" classname="test"/>
+	<testcase name="função pública: trecho parcial de palavra não comprova (ex.: 'ar' dentro de 'barriga')" time="0.000095" classname="test"/>
+	<!-- tests 6 -->
+	<!-- suites 0 -->
+	<!-- pass 6 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 119.064858 -->
+</testsuites>

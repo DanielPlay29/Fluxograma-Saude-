@@ -1,0 +1,32 @@
+  ✓ demonstração: aviso visível, sem campo de texto livre nem voz, só 8 casos fictícios
+  ✓ caso fictício com termo previsto → UBS, com unidades e aviso de caso fictício
+  ✓ relato sem correspondência → resposta de incerteza, e não mais UBS por padrão
+  ✓ caso fictício com sinal de alerta → emergência e botão 192
+  ✓ demonstração não grava nada no banco e não chama a IA
+  ✓ mensagem de segurança do protótipo e aviso de privacidade acessível pelo rodapé
+  ✓ modo livre: gripe e dor de garganta → UBS
+  ✓ modo livre: sinal de alerta → emergência, sem esperar a IA
+  ✓ modo livre: 4 consultas gravadas sem o texto livre; incerteza gravada sem destino
+  ✓ senha errada é recusada
+  ✓ usuário inativo é bloqueado
+  ✓ rota protegida sem sessão volta ao login
+  ✓ profissional vê só o menu permitido e cai em Novo atendimento
+  ✓ profissional não acessa Configurações pela URL
+  ✓ alerta de dor torácica aparece antes da IA
+  ✓ sem IA configurada usa regras locais, identificadas como tais
+  ✓ divergência exige justificativa; atendimento do profissional salvo
+  ✓ relato alterado após interpretação bloqueia o salvamento
+  ✓ interpretação por IA integrada à recomendação (UPA → UBS) e salva
+  ✓ fluxograma rastreia o atendimento nas 5 etapas
+  ✓ resultado atualizado com histórico de auditoria
+  ✓ dashboard do gestor com indicadores e 5 gráficos
+  ✓ filtros de dia/semana/ano funcionam
+  ✓ economia potencial separada da comprovada
+  ✓ relatório mensal e CSV exportados sem o relato livre
+  ✓ administrador vê os 9 itens do menu
+  ✓ configurações, unidades, regras, linha de base e auditoria
+  ✓ administrador cria usuário
+  ✓ layout responsivo no celular, sem rolagem horizontal
+  ✓ consulta.html antiga leva à nova página inicial; página pública ok no celular
+
+30 verificações de interface passaram, sem erros de console.

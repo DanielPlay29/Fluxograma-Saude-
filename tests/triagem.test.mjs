@@ -110,3 +110,50 @@ test("regras complementares cadastradas pelo administrador são usadas", () => {
   const inativa = recomendar({ relato: "dor no joelho", regras: [{ termo: "dor no joelho", nivel: "primaria", ativa: false }] });
   assert.equal(inativa.nivel, "indefinido");
 });
+
+test("relatos sem regra ficam 'indefinido', sem destino (a página mostra incerteza, não UBS)", () => {
+  // Relatos fictícios do Quadro 4 (casos 5, 6 e 7) que as regras não reconhecem
+  for (const relato of [
+    "Minha boca ficou torta e não consigo mexer o braço direito",
+    "Febre alta e apareceram manchas roxas na pele",
+    "Meu filho bateu a cabeça e está muito sonolento",
+  ]) {
+    const r = recomendar({ relato, interpretacao: interpretarLocalmente(relato) });
+    assert.equal(r.nivel, "indefinido", relato);
+    assert.equal(r.destino, null, relato);
+  }
+});
+
+test("v1.2: 'grandes queimaduras' volta a ser reconhecido (correção de digitação não troca o plural)", () => {
+  const relato = "sofri grandes queimaduras no braço";
+  const r = recomendar({ relato, interpretacao: interpretarLocalmente(relato) });
+  assert.equal(r.nivel, "emergencia");
+});
+
+test("v1.3: termos só valem como palavras inteiras (aceitam plural)", () => {
+  const nivel = (t) => recomendar({ relato: t, interpretacao: interpretarLocalmente(t) }).nivel;
+  assert.equal(nivel("obrigado pela cortesia"), "indefinido");
+  assert.equal(nivel("fiz recortes de papel"), "indefinido");
+  assert.equal(nivel("produto cancerigeno no rotulo"), "indefinido");
+  assert.equal(nivel("estou com cortes no braço"), "primaria");
+  assert.equal(nivel("estou com resfriados"), "primaria");
+  assert.equal(nivel("tive cânceres"), "terciaria");
+});
+
+test("v1.3: termo da IA sem correspondência literal não define o destino", () => {
+  const ia = { sintoma_principal: { termo_tecnico: "Gastrite leve", trecho_original: "barriga" }, sintomas_associados: [] };
+  const r = recomendar({ relato: "dor do lado direito da barriga", interpretacao: ia, fonteInterpretacao: "ia" });
+  assert.equal(r.nivel, "indefinido", "a IA não pode transformar incerteza em UBS");
+  assert.equal(r.sugestoesIA.length, 1);
+  assert.ok(r.criterios.some((c) => c.includes("Sugestão da IA")));
+});
+
+test("v1.3: alerta sugerido pela IA ainda eleva para emergência (cautela)", () => {
+  const ia = { sintoma_principal: { termo_tecnico: "AVC", trecho_original: "boca ficou torta" }, sintomas_associados: [] };
+  assert.equal(recomendar({ relato: "minha boca ficou torta", interpretacao: ia, fonteInterpretacao: "ia" }).nivel, "emergencia");
+});
+
+test("v1.3: termo literal no relato continua valendo mesmo com a IA", () => {
+  const ia = { sintoma_principal: { termo_tecnico: "Faringite", trecho_original: "garganta" }, sintomas_associados: [] };
+  assert.equal(recomendar({ relato: "estou com dor de garganta", interpretacao: ia, fonteInterpretacao: "ia" }).nivel, "primaria");
+});

@@ -1,0 +1,19 @@
+--- tests/sql/00_simular_supabase.sql
+--- supabase/migrations/20261105000000_plataforma.sql
+--- supabase/migrations/20261105010000_consulta_publica.sql
+--- supabase/migrations/20261125000000_privacidade_e_incerteza.sql
+--- supabase/migrations/20261126000000_bloqueio_demonstracao.sql
+--- supabase/seed.sql
+--- tests/sql/10_testar_seguranca.sql
+TODOS OS TESTES DE SEGURANÇA PASSARAM
+--- tests/sql/15_testar_bloqueio_demonstracao.sql
+TODOS OS TESTES DO BLOQUEIO DA DEMONSTRAÇÃO PASSARAM
+--- tests/sql/20_testar_consulta_publica.sql
+TODOS OS TESTES DA CONSULTA PÚBLICA PASSARAM
+--- tests/sql/30_testar_privacidade.sql
+TODOS OS TESTES DE PRIVACIDADE PASSARAM
+Asserções por arquivo:
+tests/sql/10_testar_seguranca.sql:20
+tests/sql/15_testar_bloqueio_demonstracao.sql:2
+tests/sql/20_testar_consulta_publica.sql:9
+tests/sql/30_testar_privacidade.sql:11

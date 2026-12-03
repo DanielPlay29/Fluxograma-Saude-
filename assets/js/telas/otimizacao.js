@@ -44,13 +44,13 @@ function desenhar(painel, d, filtros) {
   painel.innerHTML = `
     ${avisosDeDados(d)}
     <div class="grade grade-kpi">
-      ${kpi({ rotulo: "Otimização dos encaminhamentos", valor: fmtPct(ind.otimizacaoPct), nota: `${fmtNum(ind.menorComplexidade)} de ${fmtNum(ind.chegadasAltaComplexidade)} chegadas em UPA/hospital`, ic: "otimizacao", destaque: true })}
+      ${kpi({ rotulo: "Direcionamento a menor complexidade", valor: fmtPct(ind.otimizacaoPct), nota: `${fmtNum(ind.menorComplexidade)} de ${fmtNum(ind.chegadasAltaComplexidade)} chegadas em UPA/hospital`, ic: "otimizacao", destaque: true })}
       ${kpi({ rotulo: "Concordância com o protocolo", valor: fmtPct(ind.concordancia.pct), nota: `${fmtNum(divergentes)} decisão(ões) divergente(s), todas justificadas`, ic: "regras", cor: "azul" })}
       ${kpi({ rotulo: "Direcionados corretamente", valor: fmtPct(ind.desfecho.pct), nota: `${fmtNum(ind.desfecho.conhecidos)} desfechos registrados · ${fmtNum(ind.desfecho.pendentes)} pendentes`, ic: "ok", cor: "positivo" })}
       ${kpi({ rotulo: "Poderiam ser atendidos em menor complexidade", valor: fmtNum(ind.menorComplexidade), nota: esc(d.descricao), ic: "alvo", cor: "positivo" })}
     </div>
     <div class="grade grade-2">
-      <div class="card span-2"><div class="card-cab"><div><h3>Evolução da otimização ao longo do tempo</h3><p>Otimização (%) e pacientes direcionados corretamente (%)</p></div></div>
+      <div class="card span-2"><div class="card-cab"><div><h3>Evolução do direcionamento ao longo do tempo</h3><p>Direcionamento a menor complexidade (%) e pacientes direcionados corretamente (%)</p></div></div>
         ${ind.total ? '<div class="grafico alto"><canvas id="g-evolucao"></canvas></div>' : vazio("Sem atendimentos no período")}</div>
       <div class="card"><div class="card-cab"><div><h3>Origem × destino</h3><p>Linha: onde o paciente chegou · Coluna: para onde foi direcionado</p></div></div>
         ${ind.total ? `<div class="tabela-wrap" style="margin-bottom:-20px"><table class="tabela"><thead><tr><th>Chegou em</th>${TIPOS.map((t) => `<th class="num">${esc(ROTULO_TIPO_CURTO[t])}</th>`).join("")}</tr></thead>
@@ -59,10 +59,10 @@ function desenhar(painel, d, filtros) {
             const alfa = n ? 0.1 + 0.5 * (n / maxM) : 0;
             return `<td class="num" style="background:${n ? (menor ? `rgba(47,182,122,${alfa})` : `rgba(58,127,193,${alfa * 0.6})`) : "transparent"}">${n ? fmtNum(n) : "·"}</td>`;
           }).join("")}</tr>`).join("")}</tbody></table></div>
-          <p class="kpi-nota" style="margin-top:28px">Verde: direcionado a menor complexidade (otimização).</p>` : vazio("Sem atendimentos no período")}</div>
+          <p class="kpi-nota" style="margin-top:28px">Verde: direcionado a menor complexidade.</p>` : vazio("Sem atendimentos no período")}</div>
       <div class="card"><div class="card-cab"><div><h3>Fluxo antes × depois</h3><p>Média mensal por tipo de unidade</p></div></div><div id="antes-depois"></div></div>
       <div class="card span-2"><div class="card-cab"><div><h3>Desempenho por unidade de origem</h3><p>Onde há mais oportunidade de direcionamento adequado</p></div></div>
-        ${Object.keys(porUnidade).length ? `<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Unidade</th><th>Tipo</th><th class="num">Atendimentos</th><th class="num">Para menor complexidade</th><th class="num">% otimização</th><th class="num">Divergências do protocolo</th></tr></thead>
+        ${Object.keys(porUnidade).length ? `<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Unidade</th><th>Tipo</th><th class="num">Atendimentos</th><th class="num">Para menor complexidade</th><th class="num">% menor complexidade</th><th class="num">Divergências do protocolo</th></tr></thead>
           <tbody>${Object.entries(porUnidade).sort((a, b) => b[1].total - a[1].total).map(([nome, u]) => `<tr><td>${esc(nome)}</td><td>${esc(ROTULO_TIPO_CURTO[u.tipo])}</td><td class="num">${fmtNum(u.total)}</td><td class="num">${fmtNum(u.menor)}</td>
             <td class="num">${COMPLEXIDADE[u.tipo] > 1 ? fmtPct((u.menor / u.total) * 100) : '<span title="UBS já é o nível de menor complexidade">n/a</span>'}</td><td class="num">${fmtNum(u.divergentes)}</td></tr>`).join("")}</tbody></table></div>` : vazio("Sem atendimentos no período")}</div>
     </div>`;
@@ -73,7 +73,7 @@ function desenhar(painel, d, filtros) {
       data: {
         labels: ind.serie.map((s) => s.rotulo),
         datasets: [
-          { label: "Otimização (%)", data: ind.serie.map((s) => s.otimizacaoPct), borderColor: CORES.azul, backgroundColor: CORES.azul, spanGaps: true, tension: 0.3, pointRadius: 2.5 },
+          { label: "Menor complexidade (%)", data: ind.serie.map((s) => s.otimizacaoPct), borderColor: CORES.azul, backgroundColor: CORES.azul, spanGaps: true, tension: 0.3, pointRadius: 2.5 },
           { label: "Direcionados corretamente (%)", data: ind.serie.map((s) => s.corretosPct), borderColor: CORES.positivo, backgroundColor: CORES.positivo, spanGaps: true, tension: 0.3, pointRadius: 2.5 },
           { label: "Atendimentos", data: ind.serie.map((s) => s.total), type: "bar", yAxisID: "y2", backgroundColor: "rgba(168,181,175,.35)", borderRadius: 4, order: 3 },
         ],

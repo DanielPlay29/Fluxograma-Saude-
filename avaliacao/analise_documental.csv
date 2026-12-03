@@ -1,0 +1,71 @@
+﻿grupo;item;destino_no_sistema;correspondencia;evidencia_no_documento
+Sinal de alerta;Dor torácica;EMERGÊNCIA;direta;cap. 2.13 Dor torácica
+Sinal de alerta;Dificuldade respiratória;EMERGÊNCIA;direta;"p. 19 (atendimento imediato: dificuldade respiratória grave); cap. 2.6"
+Sinal de alerta;Possíveis sinais de AVC;EMERGÊNCIA;parcial;"p. 32: AVC citado como causa de hipertensão intracraniana, com encaminhamento à urgência; sem capítulo próprio"
+Sinal de alerta;Desmaio / alteração de consciência;EMERGÊNCIA;direta;p. 19 (atendimento imediato: rebaixamento do nível de consciência)
+Sinal de alerta;Convulsão;EMERGÊNCIA;direta;"p. 19 (atendimento imediato); cap. 2.3"
+Sinal de alerta;Sangramento importante;EMERGÊNCIA;parcial;"p. 19 (hemorragias bucais); cap. 2.19 (sangramento genital)"
+Sinal de alerta;Trauma / acidente grave;EMERGÊNCIA;parcial;"cap. 2.17 Queimaduras; p. 31 (trauma craniano em cefaleia)"
+Sinal de alerta;Reação alérgica grave;EMERGÊNCIA;direta;"cap. 2.1 Anafilaxia; p. 26 (acionar o SAMU imediatamente)"
+Sinal de alerta;Risco de autoagressão;EMERGÊNCIA;parcial;cap. 2.23 Saúde mental no acolhimento (conteúdo específico não verificado)
+Sinal de alerta;Intoxicação / envenenamento;EMERGÊNCIA;direta;cap. 2.15 Intoxicações agudas
+Regra de encaminhamento;resfriado;UBS;direta;cap. 2.18
+Regra de encaminhamento;dor de garganta;UBS;direta;cap. 2.11
+Regra de encaminhamento;diarreia leve;UBS;direta;cap. 2.5
+Regra de encaminhamento;cefaleia tensional;UBS;direta;cap. 2.2
+Regra de encaminhamento;gripe;UBS;direta;cap. 2.18
+Regra de encaminhamento;infecção urinária simples;UBS;direta;cap. 2.7 Disúria
+Regra de encaminhamento;febre baixa;UBS;direta;p. 19 (febre sem complicação)
+Regra de encaminhamento;hipertensão leve;UBS;parcial;cap. 2.14 trata alterações agudas
+Regra de encaminhamento;diabetes tipo 2 controlado;UBS;parcial;cap. 2.4 trata descompensação
+Regra de encaminhamento;alergias respiratórias leves;UBS;parcial;cap. 2.18 (rinossinusites)
+Regra de encaminhamento;pequenas feridas;UBS;não identificada;
+Regra de encaminhamento;cortes;UBS;não identificada;
+Regra de encaminhamento;dor muscular;UBS;parcial;cap. 2.12 Dor lombar
+Regra de encaminhamento;verminoses;UBS;não identificada;
+Regra de encaminhamento;vacinação;UBS;não identificada;não verificado nos documentos consultados
+Regra de encaminhamento;planejamento familiar;UBS;não identificada;não verificado nos documentos consultados
+Regra de encaminhamento;ansiedade leve;UBS;parcial;cap. 2.23
+Regra de encaminhamento;conjuntivite;UBS;direta;cap. 2.22 Olho vermelho
+Regra de encaminhamento;gastrite leve;UBS;parcial;cap. 2.9 Dor abdominal
+Regra de encaminhamento;otite externa;UBS;direta;cap. 2.10 Dor de ouvido
+Regra de encaminhamento;insônia leve;UBS;parcial;cap. 2.23
+Regra de encaminhamento;apendicite;UPA;parcial;cap. 2.9 Dor abdominal (destino não definido)
+Regra de encaminhamento;pneumonia;UPA;parcial;"p. 19 (tosse e febre; destino não definido)"
+Regra de encaminhamento;depressão moderada;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;endometriose;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;diabetes tipo 2 descontrolado;UPA;parcial;cap. 2.4 (destino não definido)
+Regra de encaminhamento;hipertensão severa;UPA;parcial;cap. 2.14 (destino não definido)
+Regra de encaminhamento;insuficiência cardíaca leve;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;cálculo renal;UPA;parcial;cap. 2.12 Dor lombar (destino não definido)
+Regra de encaminhamento;hérnia de disco;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;asma grave;UPA;parcial;cap. 2.6 Dispneia (destino não definido)
+Regra de encaminhamento;lúpus leve;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;distúrbios de tireoide;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;refluxo crônico;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;catarata;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;toc moderado;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;obesidade mórbida;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;doença de crohn;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;transtornos alimentares;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;insuficiência venosa crônica;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;dst avançada;UPA;não identificada;nenhum documento consultado indica a UPA para a condição
+Regra de encaminhamento;transplante de órgãos;HOSPITAL;não identificada;
+Regra de encaminhamento;câncer;HOSPITAL;não identificada;
+Regra de encaminhamento;avc agudo;HOSPITAL;parcial;"p. 32 (encaminhamento à urgência); capturado antes pelo alerta de AVC"
+Regra de encaminhamento;infarto;HOSPITAL;parcial;"cap. 2.13 Dor torácica; a regra leva ao hospital, não ao alerta de emergência"
+Regra de encaminhamento;insuficiência renal;HOSPITAL;não identificada;
+Regra de encaminhamento;lesões graves;HOSPITAL;não identificada;
+Regra de encaminhamento;cirurgias cardíacas;HOSPITAL;não identificada;
+Regra de encaminhamento;transtornos psiquiátricos graves;HOSPITAL;não identificada;
+Regra de encaminhamento;sepse;HOSPITAL;não identificada;
+Regra de encaminhamento;grandes queimaduras;HOSPITAL;parcial;"cap. 2.17; a regra nunca é reconhecida (falha de correção de digitação)"
+Regra de encaminhamento;dpoc grave;HOSPITAL;não identificada;
+Regra de encaminhamento;hemorragias internas;HOSPITAL;não identificada;
+Regra de encaminhamento;lesão medular;HOSPITAL;não identificada;
+Regra de encaminhamento;meningite bacteriana;HOSPITAL;parcial;"p. 32 orienta acionar o SAMU; a regra leva ao hospital"
+Regra de encaminhamento;neuropatias severas;HOSPITAL;não identificada;
+Regra de encaminhamento;aids avançada;HOSPITAL;não identificada;
+Regra de encaminhamento;cirurgias ortopédicas complexas;HOSPITAL;não identificada;
+Regra de encaminhamento;cirrose descompensada;HOSPITAL;não identificada;
+Regra de encaminhamento;cuidados paliativos;HOSPITAL;não identificada;

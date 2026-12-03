@@ -6,6 +6,9 @@ set role anon;
 reset request.jwt.claim.sub;
 set request.headers = '{"x-forwarded-for": "200.1.2.3, 10.0.0.1"}';
 
+create temp table if not exists protocolos_teste (nome text primary key, protocolo bigint);
+grant all on protocolos_teste to anon, authenticated;
+
 do $$
 declare p bigint;
 begin
@@ -22,9 +25,16 @@ begin
         '{"resumo_tecnico":"Paciente relata gripe."}', 'regras', '{}', 'primaria', 'UBS',
         array['Regra original: "gripe" → Atenção Primária']);
   assert p is not null;
+  insert into protocolos_teste values ('gripe', p);
 
-  -- indefinido → UBS (porta de entrada do SUS)
-  perform public.registrar_consulta_publica('dor no joelho', null, null, null, 'regras', '{}', 'indefinido', 'UBS', '{}');
+  -- indefinido → registrado SEM destino (incerteza), nunca mais como UBS
+  begin
+    perform public.registrar_consulta_publica('dor no joelho', null, null, null, 'regras', '{}', 'indefinido', 'UBS', '{}');
+    raise exception 'indefinido não pode virar UBS';
+  exception when invalid_parameter_value then null;
+  end;
+  p := public.registrar_consulta_publica('dor no joelho', null, null, null, 'regras', '{}', 'indefinido', null, '{}');
+  insert into protocolos_teste values ('indefinido', p);
 
   -- destino incoerente com o nível é recusado (evita estatística falsa)
   begin
@@ -69,7 +79,13 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
 do $$ begin
   assert (select count(*) from public.atendimentos where canal = 'site') = 7, 'admin vê as 7 consultas do site';
   assert (select count(*) from public.atendimentos where relato like '%200.1.2.3%' or ip_hash like '200%') = 0;
-  assert (select intencao_inicial from public.atendimentos where relato = 'estou com gripe e dor de garganta') = 'UPA';
+  assert (select intencao_inicial from public.atendimentos a join protocolos_teste t using (protocolo) where t.nome = 'gripe') = 'UPA';
+  -- o texto livre não é armazenado
+  assert (select count(*) from public.atendimentos where canal = 'site' and relato <> '[relato livre não armazenado]') = 0,
+    'consultas do site não podem guardar o texto livre';
+  assert (select destino_recomendado is null and destino_escolhido is null and nivel_recomendado = 'indefinido'
+          from public.atendimentos a join protocolos_teste t using (protocolo) where t.nome = 'indefinido'),
+    'indefinido deve ficar sem destino';
 end $$;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000c';
 do $$ begin

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="IA desligada no servidor: responde 503 e não envia nada à IA" time="0.020755" classname="test"/>
+	<testcase name="sem chave configurada: 503 ia_nao_configurada" time="0.000631" classname="test"/>
+	<testcase name="relato com CPF é recusado antes de qualquer envio à IA" time="0.000841" classname="test"/>
+	<testcase name="entrada inválida: corpo malformado, relato curto e método errado" time="0.001498" classname="test"/>
+	<testcase name="resposta válida: envia só o relato e mantém apenas termos com trecho no relato" time="0.001728" classname="test"/>
+	<testcase name="IA indisponível (erro 500): 502 ia_indisponivel" time="0.001702" classname="test"/>
+	<testcase name="cota excedida (429): 502 ia_cota_excedida" time="0.000861" classname="test"/>
+	<testcase name="falha de rede ou tempo esgotado: 502 ia_indisponivel" time="0.000566" classname="test"/>
+	<testcase name="resposta da IA fora do formato: 502 ia_resposta_invalida" time="0.000782" classname="test"/>
+	<testcase name="resposta inesperada (campos ausentes): nenhuma informação inventada" time="0.000775" classname="test"/>
+	<testcase name="limite de 8 chamadas por minuto por IP" time="0.001875" classname="test"/>
+	<testcase name="IA simulada tenta mudar o destino com um termo de outra regra: o motor não aceita" time="0.009596" classname="test"/>
+	<!-- tests 12 -->
+	<!-- suites 0 -->
+	<!-- pass 12 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 162.556751 -->
+</testsuites>

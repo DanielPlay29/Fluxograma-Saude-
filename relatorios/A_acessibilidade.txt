@@ -1,0 +1,67 @@
+# Verificação automatizada de acessibilidade (parcial)
+Não substitui auditoria WCAG 2.2 completa nem testes com pessoas com deficiência.
+
+## Página pública (demonstração) — formulário
+- idioma: 'pt-BR' · título: 'FluxoSaúde · Demonstração acadêmica' · h1: 1
+- títulos visíveis: H1 Demonstração do protótipo FluxoSaúde > H2 Como a rede de saúde se organiza > H3 Atenção Primária > H3 Urgência > H3 Alta complexidade
+- Hierarquia de títulos fora de ordem: 0
+- Controles sem nome acessível: 0
+- Imagens sem alt: 0
+- Contraste abaixo do mínimo (fundo sólido): 0
+- Alvos menores que 24×24 px: 0
+- Elementos de texto sobre gradiente (contraste NÃO verificado automaticamente): 3
+
+## Teclado (página pública)
+- OK  Tab alcança o grupo de casos fictícios
+- OK  setas trocam o caso selecionado
+- OK  foco visível no caso selecionado
+- OK  após enviar, o foco vai para o resultado (anunciado por aria-live)
+
+## Página pública — resultado
+- idioma: 'pt-BR' · título: 'FluxoSaúde · Demonstração acadêmica' · h1: 1
+- títulos visíveis: H1 Demonstração do protótipo FluxoSaúde > H2 O protótipo indicaria a UPA > H3 Unidades cadastradas (demonstração da fu > H3 O que as regras reconheceram > H2 Como a rede de saúde se organiza > H3 Atenção Primária > H3 Urgência > H3 Alta complexidade
+- Hierarquia de títulos fora de ordem: 0
+- Controles sem nome acessível: 0
+- Imagens sem alt: 0
+- Contraste abaixo do mínimo (fundo sólido): 0
+- Alvos menores que 24×24 px: 0
+- Elementos de texto sobre gradiente (contraste NÃO verificado automaticamente): 7
+
+## Login da área restrita
+- idioma: 'pt-BR' · título: 'Área restrita · FluxoSaúde' · h1: 1
+- títulos visíveis: H1 Área restrita
+- Hierarquia de títulos fora de ordem: 0
+- Controles sem nome acessível: 0
+- Imagens sem alt: 0
+- Contraste abaixo do mínimo (fundo sólido): 0
+- Alvos menores que 24×24 px: 0
+- Elementos de texto sobre gradiente (contraste NÃO verificado automaticamente): 10
+
+## Mensagens de erro (login)
+- OK  erro de login exibido em região anunciada a leitores de tela (role=alert/aria-live)
+
+## Celular (390 × 844 px)
+- OK  sem rolagem horizontal
+- OK  menor fonte de texto visível: 12 px (mínimo adotado: 12 px)
+
+## Página pública no celular
+- idioma: 'pt-BR' · título: 'FluxoSaúde · Demonstração acadêmica' · h1: 1
+- títulos visíveis: H1 Demonstração do protótipo FluxoSaúde > H2 Como a rede de saúde se organiza > H3 Atenção Primária > H3 Urgência > H3 Alta complexidade
+- Hierarquia de títulos fora de ordem: 0
+- Controles sem nome acessível: 0
+- Imagens sem alt: 0
+- Contraste abaixo do mínimo (fundo sólido): 0
+- Alvos menores que 24×24 px: 0
+- Elementos de texto sobre gradiente (contraste NÃO verificado automaticamente): 3
+
+## Aviso de privacidade
+- idioma: 'pt-BR' · título: 'FluxoSaúde · Aviso de privacidade' · h1: 1
+- títulos visíveis: H1 Aviso de privacidade da demonstração > H2 O que a demonstração não coleta > H2 O que fica no seu aparelho > H2 Serviços externos usados pela página > H2 Limites deste aviso
+- Hierarquia de títulos fora de ordem: 0
+- Controles sem nome acessível: 0
+- Imagens sem alt: 0
+- Contraste abaixo do mínimo (fundo sólido): 0
+- Alvos menores que 24×24 px: 0
+- Elementos de texto sobre gradiente (contraste NÃO verificado automaticamente): 0
+
+Total de problemas encontrados: 0

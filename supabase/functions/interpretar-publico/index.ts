@@ -6,13 +6,21 @@
 // Segredos necessários (Edge Functions → Secrets):
 //   GEMINI_API_KEY  — chave da Gemini API (obrigatória)
 //   GEMINI_MODEL    — opcional (padrão: gemini-3.6-flash)
-//   ALLOWED_ORIGIN  — opcional, ex.: https://danielplay29.github.io
+//   ALLOWED_ORIGIN  — recomendado, ex.: https://danielplay29.github.io
+//   IA_PUBLICA_HABILITADA — precisa ser "true" para a função responder.
+//       Padrão: DESLIGADA. A versão publicada roda em modo demonstração
+//       (casos fictícios) e não deve enviar relatos a serviços externos.
+//
+// Privacidade: o relato é enviado à Google (Gemini API). No plano gratuito,
+// os termos da Google permitem uso do conteúdo para melhorar os produtos;
+// por isso esta função não deve receber relatos reais sem contrato adequado.
+// A função não grava nem registra em log o relato ou a resposta.
 //
 // IMPORTANTE: desative "Enforce JWT verification" / verify_jwt nesta função,
 // pois ela é chamada por visitantes sem login.
 // =====================================================================
 
-const MODELO = (typeof Deno !== "undefined" && Deno.env.get("GEMINI_MODEL")) || "gemini-3.6-flash";
+export const MODELO = (typeof Deno !== "undefined" && Deno.env.get("GEMINI_MODEL")) || "gemini-3.6-flash";
 const cors = {
   "Access-Control-Allow-Origin": (typeof Deno !== "undefined" && Deno.env.get("ALLOWED_ORIGIN")) || "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -33,7 +41,7 @@ function permitido(ip: string): boolean {
   return true;
 }
 
-const INSTRUCOES = `Você é um assistente de organização de informações de saúde do SUS. O relato foi escrito pelo próprio cidadão.
+export const INSTRUCOES = `Você é um assistente de organização de informações de saúde do SUS. O relato foi escrito pelo próprio cidadão.
 Sua única tarefa é transformar o relato escrito (que pode ter erros de ortografia, abreviações,
 gírias ou expressões populares) em termos técnicos organizados.
 
@@ -59,7 +67,7 @@ const ITEM = {
   required: ["termo_tecnico", "trecho_original"],
 };
 
-const ESQUEMA = {
+export const ESQUEMA = {
   type: "OBJECT",
   properties: {
     sintoma_principal: { ...ITEM, nullable: true },
@@ -165,15 +173,23 @@ export function validar(relato: string, bruto: Record<string, unknown>) {
 }
 
 
-if (typeof Deno !== "undefined") {
-  Deno.serve(async (req) => {
+/**
+ * Trata uma requisição. Separado do Deno.serve para permitir testes de
+ * integração com a API de IA SIMULADA (tests/integracao-ia.test.mts).
+ */
+export async function tratarRequisicao(
+  req: Request,
+  env: (chave: string) => string | undefined,
+  buscar: typeof fetch = fetch,
+): Promise<Response> {
     if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
     if (req.method !== "POST") return json({ erro: "metodo_nao_permitido" }, 405);
 
     const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "?";
     if (!permitido(ip)) return json({ erro: "limite_excedido" }, 429);
 
-    const chave = Deno.env.get("GEMINI_API_KEY");
+    if (env("IA_PUBLICA_HABILITADA") !== "true") return json({ erro: "ia_desligada" }, 503);
+    const chave = env("GEMINI_API_KEY");
     if (!chave) return json({ erro: "ia_nao_configurada" }, 503);
 
     let relato = "";
@@ -187,7 +203,7 @@ if (typeof Deno !== "undefined") {
 
     let resp: Response;
     try {
-      resp = await fetch(
+      resp = await buscar(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELO)}:generateContent`,
         {
           method: "POST",
@@ -204,7 +220,8 @@ if (typeof Deno !== "undefined") {
       return json({ erro: "ia_indisponivel" }, 502);
     }
     if (!resp.ok) {
-      console.error("Gemini API respondeu", resp.status, await resp.text());
+      // Só o código HTTP: o corpo pode repetir o relato
+      console.error("Gemini API respondeu", resp.status);
       return json({ erro: resp.status === 429 ? "ia_cota_excedida" : "ia_indisponivel" }, 502);
     }
     let bruto: Record<string, unknown>;
@@ -216,5 +233,8 @@ if (typeof Deno !== "undefined") {
     }
     const { interpretacao, descartados } = validar(relato, bruto);
     return json({ modelo: MODELO, interpretacao, descartados: descartados.length });
-  });
+}
+
+if (typeof Deno !== "undefined") {
+  Deno.serve((req) => tratarRequisicao(req, (k) => Deno.env.get(k), fetch));
 }

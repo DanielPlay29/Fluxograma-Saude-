@@ -40,7 +40,7 @@
 #resultado { display: flex; flex-direction: column; gap: 16px; outline: none; }
 .pub-resultado { border-radius: 18px; padding: 24px; color: #fff; box-shadow: var(--sombra); animation: entrar .3s ease; }
 .pub-resultado.pub-UBS { background: linear-gradient(135deg, var(--verde-800), var(--verde-600)); }
-.pub-resultado.pub-UPA { background: linear-gradient(135deg, #1f4f7d, var(--azul)); }
+.pub-resultado.pub-UPA { background: linear-gradient(135deg, #1f4f7d, #2f6fa8); } /* fim do gradiente escurecido: branco ≥ 4,5:1 */
 .pub-resultado.pub-HOSPITAL { background: linear-gradient(135deg, #47377f, #7a62bd); }
 .pub-resultado.pub-EMERGENCIA { background: linear-gradient(135deg, #8f1f1f, var(--vermelho)); }
 .pub-resultado-cab { display: flex; gap: 14px; align-items: center; }
@@ -117,7 +117,7 @@
 .pub-subtitulo { margin-top: 16px; margin-bottom: 8px; }
 .pub-regiao-linha { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--texto-3); margin-top: 2px; }
 .pub-regiao-linha svg { width: 14px; height: 14px; }
-.pub-link { background: none; border: 0; padding: 0; color: var(--verde-700); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.pub-link { background: none; border: 0; padding: 4px 0; min-height: 24px; color: var(--verde-700); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .pub-busca-mapa { margin-top: 14px; font-size: 13.5px; color: var(--texto-3); }
 .pub-busca-mapa a { color: var(--verde-700); font-weight: 700; }
 .pub-sem-cadastro { color: var(--texto-2); font-size: 14px; }
@@ -126,3 +126,29 @@
   .pub-resultado-acoes .btn { width: 100%; justify-content: center; }
 }
 .pub-resultado-acoes .btn { white-space: normal; text-align: center; line-height: 1.3; max-width: 100%; }
+
+/* ---------- Demonstração acadêmica ---------- */
+.pub-aviso-demo { background: var(--amarelo-bg); border: 2px solid #e2c36b; color: #5c4108; border-radius: var(--raio-sm); padding: 14px 16px; }
+.pub-aviso-demo > strong { display: block; font-size: 16px; color: #4a3406; }
+.pub-aviso-demo p { margin-top: 4px; font-size: 14px; line-height: 1.5; }
+.pub-casos { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pub-casos legend { padding: 0; margin-bottom: 4px; }
+.pub-casos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-top: 10px; }
+.pub-caso { position: relative; display: block; cursor: pointer; }
+.pub-caso input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pub-caso span { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 10px 12px; border: 1px solid var(--borda-forte); border-radius: var(--raio-sm); background: var(--superficie); font-size: 14px; color: var(--texto-2); }
+.pub-caso strong { color: var(--texto); font-size: 14px; }
+.pub-caso q { font-style: italic; }
+.pub-caso input:checked + span { border: 2px solid var(--verde-600); background: var(--verde-50); padding: 9px 11px; }
+.pub-caso input:focus-visible + span { outline: 3px solid var(--verde-claro); outline-offset: 2px; }
+.pub-resultado.pub-INDEFINIDO { background: linear-gradient(135deg, #6b4a06, #9a6b0c); }
+.pub-criterios summary { cursor: pointer; font-weight: 700; color: var(--texto); }
+.pub-criterios ul { margin-top: 10px; }
+
+/* ---------- Aviso de privacidade ---------- */
+.pub-texto-legal { padding-top: 32px; padding-bottom: 48px; max-width: 760px; }
+.pub-texto-legal h1 { font-size: 28px; margin-bottom: 12px; }
+.pub-texto-legal h2 { font-size: 19px; margin: 24px 0 8px; }
+.pub-texto-legal p, .pub-texto-legal li { font-size: 16px; line-height: 1.6; color: var(--texto); }
+.pub-texto-legal ul { padding-left: 22px; display: grid; gap: 6px; }
+.pub-rodape a + a { margin-left: 12px; }

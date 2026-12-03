@@ -1,0 +1,14 @@
+✔ função dos profissionais: mantém itens comprovados pelo relato e monta o resumo técnico (1.151788ms)
+✔ função dos profissionais: descarta sintomas, início e intensidade que o relato não contém (anti-invenção) (0.315608ms)
+✔ função dos profissionais: trecho parcial de palavra não comprova (ex.: 'ar' dentro de 'barriga') (0.15191ms)
+✔ função pública: mantém itens comprovados pelo relato e monta o resumo técnico (0.334853ms)
+✔ função pública: descarta sintomas, início e intensidade que o relato não contém (anti-invenção) (0.218015ms)
+✔ função pública: trecho parcial de palavra não comprova (ex.: 'ar' dentro de 'barriga') (0.094991ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.064858

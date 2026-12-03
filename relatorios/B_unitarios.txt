@@ -1,0 +1,48 @@
+✔ cenários: 40 relatos, ids únicos, inclui os 7 do Quadro 4 (1.633616ms)
+✔ normalização das respostas dos avaliadores (0.40144ms)
+✔ kappa de Cohen: concordância perfeita = 1 e caso conhecido (0.288755ms)
+✔ referência: concordância, desempate e pendência (0.511021ms)
+✔ métricas separam omissão de alerta, alerta indevido e incerteza (0.385105ms)
+✔ relatório completo a partir de CSVs (2.07081ms)
+✔ WER da transcrição de voz (1.358194ms)
+✔ exemplo do projeto: 100 pacientes UPA → UBS = R$ 11.500,00 de economia potencial (3.395524ms)
+✔ economia comprovada pelo desfecho é separada da potencial (0.38643ms)
+✔ encaminhamento que precisou ser refeito não conta como economia (0.227697ms)
+✔ sem custo configurado não inventa valor (1.163107ms)
+✔ encaminhar para MAIOR complexidade não gera economia e não conta como otimização (0.403486ms)
+✔ concordância e direcionamento correto (0.276149ms)
+✔ lista vazia não quebra e não mostra percentuais inventados (0.28508ms)
+✔ custo operacional é descontado da economia potencial líquida (0.294721ms)
+✔ períodos (0.63881ms)
+✔ série temporal e acumulado mensal (0.560495ms)
+✔ antes × depois usa somente a linha de base informada (0.337517ms)
+✔ tempo de espera evitado usa só os tempos configurados (0.154533ms)
+✔ consultas do site: origem é a intenção inicial do cidadão (0.183689ms)
+✔ regras originais preservadas integralmente (21 + 20 + 19) (0.98465ms)
+✔ normalização remove acentos, caixa e pontuação (0.324926ms)
+✔ correção de digitação em palavras-chave (0.27278ms)
+✔ mesmo comportamento do site original para os termos cadastrados (10.430796ms)
+✔ vale o nível de maior complexidade quando há termos de níveis diferentes (0.527326ms)
+✔ exemplos de linguagem popular do projeto (3.975717ms)
+✔ exemplo completo: dor nas costas desde ontem com dificuldade de respirar (1.37915ms)
+✔ interpretação local não inventa: relato sem sintoma não gera sintoma (0.178533ms)
+✔ sinais de alerta disparam avaliação imediata independentemente da IA (1.416554ms)
+✔ alerta tem prioridade sobre regra de baixa complexidade (0.594142ms)
+✔ sintoma negado não dispara alerta nem regra (0.714784ms)
+✔ termos da IA também alimentam as regras e os alertas (0.709099ms)
+✔ sem correspondência: indefinido, decisão do profissional (0.410563ms)
+✔ regras complementares cadastradas pelo administrador são usadas (0.877821ms)
+✔ relatos sem regra ficam 'indefinido', sem destino (a página mostra incerteza, não UBS) (5.510835ms)
+✔ v1.2: 'grandes queimaduras' volta a ser reconhecido (correção de digitação não troca o plural) (0.678435ms)
+✔ v1.3: termos só valem como palavras inteiras (aceitam plural) (2.183316ms)
+✔ v1.3: termo da IA sem correspondência literal não define o destino (0.470627ms)
+✔ v1.3: alerta sugerido pela IA ainda eleva para emergência (cautela) (0.409623ms)
+✔ v1.3: termo literal no relato continua valendo mesmo com a IA (0.452757ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.019367

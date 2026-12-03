@@ -5,7 +5,7 @@ const uid = () => crypto.randomUUID();
 const agora = () => new Date().toISOString();
 
 function semente() {
-  const u = (nome, tipo) => ({ id: uid(), nome, tipo, ativa: true, cidade: "Luís Eduardo Magalhães - BA", endereco: null, telefone: null, servicos: null, created_at: agora() });
+  const u = (nome, tipo) => ({ id: uid(), nome, tipo, ativa: true, cidade: "Uberaba - MG", endereco: null, telefone: null, servicos: null, created_at: agora() });
   const unidades = [u("UBS Central", "UBS"), u("UBS Jardim Paraíso", "UBS"), u("UPA Luís Eduardo Magalhães", "UPA"), u("Hospital São Luís Eduardo Magalhães", "HOSPITAL"), u("SAMU 192", "EMERGENCIA")];
   const p = (nome, email, papel, unidade) => ({ id: uid(), nome, email, papel, ativo: true, unidade_id: unidade?.id ?? null, created_at: agora(), _senha: "senha12345" });
   const perfis = [
@@ -110,11 +110,14 @@ export function createClient() {
       if (nome === "unidades_publicas") return { data: db.unidades.filter((u) => u.ativa).map(({ id, ...u }) => u), error: null };
       if (nome === "regras_publicas") return { data: db.regras_encaminhamento.filter((r) => r.ativa), error: null };
       if (nome === "registrar_consulta_publica") {
-        const esperado = { primaria: "UBS", secundaria: "UPA", terciaria: "HOSPITAL", emergencia: "EMERGENCIA", indefinido: "UBS" }[a.p_nivel];
-        if (a.p_destino !== esperado) return { data: null, error: { message: "destino_incoerente" } };
+        db._chamadas = (db._chamadas ?? 0) + 1;
+        // Igual ao servidor (migração 20261126): na demonstração o registro é recusado
+        if ((db._modoPublico ?? "demonstracao") !== "estudo") { gravar(db); return { data: null, error: { message: "demonstracao_sem_registro" } }; }
+        const esperado = { primaria: "UBS", secundaria: "UPA", terciaria: "HOSPITAL", emergencia: "EMERGENCIA", indefinido: null }[a.p_nivel];
+        if ((a.p_destino ?? null) !== esperado) return { data: null, error: { message: "destino_incoerente" } };
         const r = {
           id: uid(), created_at: agora(), canal: "site", created_by: null, unidade_origem_id: null, protocolo: ++db._seq,
-          faixa_etaria: a.p_faixa_etaria ?? "nao_informada", tipo_atendimento: "orientacao", relato: a.p_relato,
+          faixa_etaria: a.p_faixa_etaria ?? "nao_informada", tipo_atendimento: "orientacao", relato: "[relato livre não armazenado]",
           interpretacao: a.p_interpretacao, interpretacao_fonte: a.p_fonte, alertas: a.p_alertas, nivel_recomendado: a.p_nivel,
           destino_recomendado: esperado, criterios: a.p_criterios, destino_escolhido: esperado, intencao_inicial: a.p_intencao,
           resultado: "pendente", atualizado_em: agora(),
@@ -143,6 +146,7 @@ export function createClient() {
         const db = ler();
         const falha = (codigo) => ({ data: null, error: { context: { json: async () => ({ erro: codigo }) } } });
         if (nome === "interpretar-publico") {
+          db._chamadasIA = (db._chamadasIA ?? 0) + 1; gravar(db);
           if (db._modoIA === "desligada") return falha("ia_nao_configurada");
           return { data: { modelo: "gemini-teste", interpretacao: { sintoma_principal: { termo_tecnico: "Dor abdominal", trecho_original: "barriga" }, sintomas_associados: [], negados: [], inicio: null, intensidade: null, informacoes_pendentes: ["Quando começou?", "Intensidade da dor (0 a 10)"], resumo_tecnico: "Paciente relata dor abdominal." }, descartados: 0 }, error: null };
         }

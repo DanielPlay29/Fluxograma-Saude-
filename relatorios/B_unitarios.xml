@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="cenários: 40 relatos, ids únicos, inclui os 7 do Quadro 4" time="0.001634" classname="test"/>
+	<testcase name="normalização das respostas dos avaliadores" time="0.000401" classname="test"/>
+	<testcase name="kappa de Cohen: concordância perfeita = 1 e caso conhecido" time="0.000289" classname="test"/>
+	<testcase name="referência: concordância, desempate e pendência" time="0.000511" classname="test"/>
+	<testcase name="métricas separam omissão de alerta, alerta indevido e incerteza" time="0.000385" classname="test"/>
+	<testcase name="relatório completo a partir de CSVs" time="0.002071" classname="test"/>
+	<testcase name="WER da transcrição de voz" time="0.001358" classname="test"/>
+	<testcase name="exemplo do projeto: 100 pacientes UPA → UBS = R$ 11.500,00 de economia potencial" time="0.003396" classname="test"/>
+	<testcase name="economia comprovada pelo desfecho é separada da potencial" time="0.000386" classname="test"/>
+	<testcase name="encaminhamento que precisou ser refeito não conta como economia" time="0.000228" classname="test"/>
+	<testcase name="sem custo configurado não inventa valor" time="0.001163" classname="test"/>
+	<testcase name="encaminhar para MAIOR complexidade não gera economia e não conta como otimização" time="0.000403" classname="test"/>
+	<testcase name="concordância e direcionamento correto" time="0.000276" classname="test"/>
+	<testcase name="lista vazia não quebra e não mostra percentuais inventados" time="0.000285" classname="test"/>
+	<testcase name="custo operacional é descontado da economia potencial líquida" time="0.000295" classname="test"/>
+	<testcase name="períodos" time="0.000639" classname="test"/>
+	<testcase name="série temporal e acumulado mensal" time="0.000560" classname="test"/>
+	<testcase name="antes × depois usa somente a linha de base informada" time="0.000338" classname="test"/>
+	<testcase name="tempo de espera evitado usa só os tempos configurados" time="0.000155" classname="test"/>
+	<testcase name="consultas do site: origem é a intenção inicial do cidadão" time="0.000184" classname="test"/>
+	<testcase name="regras originais preservadas integralmente (21 + 20 + 19)" time="0.000985" classname="test"/>
+	<testcase name="normalização remove acentos, caixa e pontuação" time="0.000325" classname="test"/>
+	<testcase name="correção de digitação em palavras-chave" time="0.000273" classname="test"/>
+	<testcase name="mesmo comportamento do site original para os termos cadastrados" time="0.010431" classname="test"/>
+	<testcase name="vale o nível de maior complexidade quando há termos de níveis diferentes" time="0.000527" classname="test"/>
+	<testcase name="exemplos de linguagem popular do projeto" time="0.003976" classname="test"/>
+	<testcase name="exemplo completo: dor nas costas desde ontem com dificuldade de respirar" time="0.001379" classname="test"/>
+	<testcase name="interpretação local não inventa: relato sem sintoma não gera sintoma" time="0.000179" classname="test"/>
+	<testcase name="sinais de alerta disparam avaliação imediata independentemente da IA" time="0.001417" classname="test"/>
+	<testcase name="alerta tem prioridade sobre regra de baixa complexidade" time="0.000594" classname="test"/>
+	<testcase name="sintoma negado não dispara alerta nem regra" time="0.000715" classname="test"/>
+	<testcase name="termos da IA também alimentam as regras e os alertas" time="0.000709" classname="test"/>
+	<testcase name="sem correspondência: indefinido, decisão do profissional" time="0.000411" classname="test"/>
+	<testcase name="regras complementares cadastradas pelo administrador são usadas" time="0.000878" classname="test"/>
+	<testcase name="relatos sem regra ficam 'indefinido', sem destino (a página mostra incerteza, não UBS)" time="0.005511" classname="test"/>
+	<testcase name="v1.2: 'grandes queimaduras' volta a ser reconhecido (correção de digitação não troca o plural)" time="0.000678" classname="test"/>
+	<testcase name="v1.3: termos só valem como palavras inteiras (aceitam plural)" time="0.002183" classname="test"/>
+	<testcase name="v1.3: termo da IA sem correspondência literal não define o destino" time="0.000471" classname="test"/>
+	<testcase name="v1.3: alerta sugerido pela IA ainda eleva para emergência (cautela)" time="0.000410" classname="test"/>
+	<testcase name="v1.3: termo literal no relato continua valendo mesmo com a IA" time="0.000453" classname="test"/>
+	<!-- tests 40 -->
+	<!-- suites 0 -->
+	<!-- pass 40 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 251.019367 -->
+</testsuites>

@@ -1,9 +1,19 @@
-// Página inicial pública: o cidadão descreve (escrevendo ou falando) o sintoma e recebe a orientação.
+// Página inicial pública.
+//  - Modo "demonstracao" (padrão da versão publicada): só casos FICTÍCIOS prontos;
+//    sem texto livre, sem voz, sem IA e sem gravação no banco.
+//  - Modo "livre": relato por texto/voz — apenas para estudo supervisionado.
+import { CONFIG } from "./config.js";
+import { CASOS_DEMO } from "./core/casos-demo.js";
 import { detectarAlertas, interpretarLocalmente, recomendar } from "./core/triagem.js";
 import { unidadesPublicas, regrasPublicas, interpretarPublico, registrarConsulta } from "./servicos/publico.js";
 import { lerRegiao, salvarRegiao, unidadesDaRegiao, cidadesConhecidas, linkBuscaMapa, linkPertoDeMim } from "./regiao.js";
 import { LOGO, icone } from "./ui/icones.js";
 import { $, $$, esc } from "./ui/comum.js";
+
+const MODO = CONFIG.MODO_PUBLICO === "livre" ? "livre" : "demonstracao";
+const DEMO = MODO === "demonstracao";
+const IA_LIGADA = !DEMO && CONFIG.IA_PUBLICA === true;
+const TEXTO_BOTAO = DEMO ? "Ver resposta do protótipo" : "Ver onde ser atendido";
 
 $("#marca").innerHTML = `${LOGO}<span><strong>FluxoSaúde</strong><small>Orientação de atendimento</small></span>`;
 
@@ -23,6 +33,16 @@ const TEXTO = {
     titulo: "Procure o hospital",
     texto: "Seu relato indica uma condição que costuma precisar de atendimento hospitalar especializado.",
     depois: "Se não conseguir se locomover com segurança, ligue 192.",
+  },
+  // Resposta de INCERTEZA (substitui a antiga orientação padrão para a UBS).
+  // Quando nenhuma regra reconhece o relato, o protótipo NÃO presume que o caso
+  // é leve. Texto provisório, sujeito à revisão por profissionais de saúde.
+  // v1.3: texto revisado para não separar casos "graves" de "demais casos", o que
+  // poderia transmitir falsa segurança sobre um relato que o protótipo não entendeu.
+  INDEFINIDO: {
+    titulo: "Não foi possível orientar com segurança",
+    texto: "As regras do protótipo não reconheceram este relato. Isso não significa que o caso seja leve nem que seja grave: o protótipo não sabe avaliar esta situação.",
+    depois: "Em uma situação real, quem avalia é um profissional de saúde. Em emergência, ligue 192.",
   },
 };
 
@@ -89,6 +109,29 @@ let regiao = lerRegiao();
 let ultimo = null; // último resultado mostrado (para re-renderizar ao trocar a região)
 let voltarComResultado = false;
 
+// ---------- Modo da página ----------
+if (DEMO) {
+  $("#casos-lista").innerHTML = CASOS_DEMO.map((c, i) => `
+    <label class="pub-caso"><input type="radio" name="caso" value="${esc(c.id)}"${i === 0 ? " checked" : ""}>
+      <span><strong>Caso fictício ${i + 1}: ${esc(c.titulo)}</strong><q>${esc(c.relato)}</q></span></label>`).join("");
+} else {
+  $("#entrada-demo").remove();
+  $("#entrada-livre").classList.remove("oculto");
+  $("#campos-opcionais").classList.remove("oculto");
+  $("#titulo-hero").textContent = "Onde devo buscar atendimento? (estudo supervisionado)";
+  $("#texto-hero").textContent = "Versão de pesquisa com relato livre. Use apenas sob supervisão da equipe do estudo.";
+  $("#rodape-dados").textContent = IA_LIGADA
+    ? "Nesta versão de pesquisa o relato é enviado ao serviço de IA e o resultado é gravado sem o texto livre."
+    : "Nesta versão de pesquisa o resultado é gravado sem o texto livre. A IA está desligada.";
+}
+$("#btn-enviar").textContent = TEXTO_BOTAO;
+
+function relatoAtual() {
+  if (!DEMO) return relatoEl.value.trim();
+  const id = form.querySelector("[name=caso]:checked")?.value;
+  return CASOS_DEMO.find((c) => c.id === id)?.relato ?? "";
+}
+
 // ---------- Região ----------
 function mostrarRegiao() {
   $("#regiao-atual").innerHTML = `${icone("local")} Sua região: <strong>${esc(regiao)}</strong>`;
@@ -148,6 +191,7 @@ $$("[data-exemplo]").forEach((b) => b.addEventListener("click", () => {
   const btn = $("#btn-falar");
   const status = $("#voz-status");
   const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (DEMO) return; // sem voz na demonstração: nenhum áudio é captado
   caixa.classList.remove("oculto");
   const pronto = () => {
     $("#falar-icone").innerHTML = icone("microfone");
@@ -226,7 +270,7 @@ $$("[data-exemplo]").forEach((b) => b.addEventListener("click", () => {
 // ---------- Consulta ----------
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const relato = relatoEl.value.trim();
+  const relato = relatoAtual();
   if (relato.length < 3) {
     relatoEl.setAttribute("aria-invalid", "true");
     relatoEl.focus();
@@ -238,30 +282,30 @@ form.addEventListener("submit", async (e) => {
 
   const btn = $("#btn-enviar");
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Analisando seu relato…';
+  btn.innerHTML = `<span class="spinner"></span> ${DEMO ? "Aplicando as regras…" : "Analisando seu relato…"}`;
 
   const regras = await regrasP;
   // Sinais de alerta: resposta imediata, sem esperar a IA
   let interp = interpretarLocalmente(relato);
   let fonte = "regras";
   let r = recomendar({ relato, interpretacao: interp, regras });
-  if (r.nivel !== "emergencia") {
+  if (IA_LIGADA && r.nivel !== "emergencia") {
     const ia = await interpretarPublico(relato);
     if (ia) {
       interp = ia.interpretacao;
       fonte = "ia";
-      r = recomendar({ relato, interpretacao: interp, regras });
+      r = recomendar({ relato, interpretacao: interp, regras, fonteInterpretacao: "ia" });
     }
   }
-  if (r.nivel === "indefinido") {
-    r.destino = "UBS";
-    r.criterios = [...r.criterios, "Orientação padrão: a UBS é a porta de entrada do SUS para avaliação inicial"];
-  }
+  // Sem correspondência: resposta de incerteza (antes: UBS por padrão — falha
+  // identificada no TCC, pois "sem regra" não significa "caso leve").
+  const destinoTela = r.nivel === "indefinido" ? "INDEFINIDO" : r.destino;
 
   btn.disabled = false;
-  btn.textContent = "Ver onde ser atendido";
-  await mostrar({ relato, interp, fonte, r });
+  btn.textContent = TEXTO_BOTAO;
+  await mostrar({ relato, interp, fonte, r: { ...r, destino: destinoTela } });
 
+  if (DEMO) return; // demonstração: nada é gravado
   registrarConsulta({
     relato,
     faixaEtaria: form.faixa.value,
@@ -270,13 +314,28 @@ form.addEventListener("submit", async (e) => {
     fonte,
     alertas: r.alertas.filter((a) => !a.negado).map((a) => a.rotulo),
     nivel: r.nivel,
-    destino: r.destino,
+    destino: r.destino, // null quando "indefinido"
     criterios: r.criterios,
   });
 });
 
 /** Texto do resultado. Sinal de alerta → orientação de ida ao hospital. */
+// Na demonstração, o título descreve o que o protótipo faria, sem dar uma ordem ao visitante
+const TITULO_DEMO = {
+  UBS: "O protótipo indicaria a UBS",
+  UPA: "O protótipo indicaria a UPA",
+  HOSPITAL: "O protótipo indicaria o hospital",
+  EMERGENCIA: "O protótipo identificou um sinal de alerta",
+};
+
 function orientacao(r) {
+  const o = orientacaoBase(r);
+  if (DEMO && TITULO_DEMO[r.destino]) o.titulo = TITULO_DEMO[r.destino];
+  return o;
+}
+
+function orientacaoBase(r) {
+  if (r.destino === "INDEFINIDO") return { ...TEXTO.INDEFINIDO, local: "info", samuPrimeiro: false };
   if (r.destino !== "EMERGENCIA") return { ...TEXTO[r.destino], local: r.destino, samuPrimeiro: false };
   const ativos = r.alertas.filter((a) => !a.negado);
   const cfg = ativos.map((a) => ALERTA[a.id]).filter(Boolean);
@@ -316,26 +375,28 @@ async function mostrar(dados) {
   const { interp, fonte, r } = dados;
   const t = orientacao(r);
   const emergencia = r.destino === "EMERGENCIA";
+  const incerto = r.destino === "INDEFINIDO";
   const todas = unidadesDaRegiao(await unidadesP, regiao);
   const hospitais = todas.filter((u) => u.tipo === "HOSPITAL" && (!emergencia || u.pronto_socorro !== false));
   const upas = todas.filter((u) => u.tipo === "UPA");
   const samu = todas.find((u) => u.tipo === "EMERGENCIA");
-  const doTipo = emergencia ? hospitais : todas.filter((u) => u.tipo === r.destino);
+  const doTipo = emergencia ? hospitais : incerto ? todas.filter((u) => u.tipo !== "EMERGENCIA") : todas.filter((u) => u.tipo === r.destino);
   const pendentes = (interp.informacoes_pendentes ?? []).filter((p) => !/sinais vitais|comorbidades/i.test(p)).slice(0, 4);
   const hospitalPrincipal = emergencia ? hospitais[0] : null;
 
   const listaPrincipal = doTipo.length
     ? `<div class="pub-locais">${doTipo.map((u, i) => cartaoLocal(u, { destaque: emergencia && i === 0 })).join("")}</div>`
-    : `<p class="pub-sem-cadastro">Ainda não temos ${emergencia || r.destino === "HOSPITAL" ? "hospitais" : r.destino === "UPA" ? "UPAs" : "UBS"} cadastrados em <strong>${esc(regiao)}</strong>.</p>`;
-  const buscaTipo = emergencia ? "HOSPITAL" : r.destino;
+    : `<p class="pub-sem-cadastro">Ainda não temos ${incerto ? "unidades" : emergencia || r.destino === "HOSPITAL" ? "hospitais" : r.destino === "UPA" ? "UPAs" : "UBS"} cadastrados em <strong>${esc(regiao)}</strong>.</p>`;
+  const buscaTipo = emergencia || incerto ? "HOSPITAL" : r.destino;
 
   resultado.innerHTML = `
     <div class="pub-resultado pub-${esc(r.destino)}">
       <div class="pub-resultado-cab">
         <span class="pub-resultado-icone">${icone(t.local)}</span>
-        <div><span class="pub-resultado-rotulo">Nossa orientação${t.rotulos?.length ? ` · ${esc(t.rotulos.join(", "))}` : ""}</span><h2>${esc(t.titulo)}</h2></div>
+        <div><span class="pub-resultado-rotulo">${DEMO ? "Resposta do protótipo (caso fictício)" : "Orientação do protótipo"}${t.rotulos?.length ? ` · ${esc(t.rotulos.join(", "))}` : ""}</span><h2>${esc(t.titulo)}</h2></div>
       </div>
       <p class="pub-resultado-texto">${esc(t.texto)}</p>
+      ${incerto ? `<div class="pub-resultado-acoes"><a class="btn pub-btn-192" href="tel:192">Ligar 192</a></div>` : ""}
       ${emergencia ? `<div class="pub-resultado-acoes">
           ${t.samuPrimeiro ? '<a class="btn pub-btn-192" href="tel:192">Ligar 192 agora</a>' : ""}
           ${hospitalPrincipal ? `<a class="btn ${t.samuPrimeiro ? "pub-btn-sec" : "pub-btn-192"}" href="${mapa(hospitalPrincipal)}" target="_blank" rel="noopener">${icone("local")} Ir ao ${esc(hospitalPrincipal.nome)}</a>` : `<a class="btn ${t.samuPrimeiro ? "pub-btn-sec" : "pub-btn-192"}" href="${linkBuscaMapa("HOSPITAL", regiao)}" target="_blank" rel="noopener">${icone("local")} Hospitais em ${esc(regiao)}</a>`}
@@ -347,7 +408,7 @@ async function mostrar(dados) {
 
     <div class="grade grade-2">
       <div class="card pub-onde">
-        <div class="card-cab"><div><h3>${emergencia ? "Hospital com pronto-socorro" : "Onde ir"}</h3>
+        <div class="card-cab"><div><h3>${DEMO ? "Unidades cadastradas (demonstração da funcionalidade)" : emergencia ? "Hospital com pronto-socorro" : incerto ? "Unidades da região" : "Onde ir"}</h3>
           <p class="pub-regiao-linha">${icone("local")} ${esc(regiao)} · <button type="button" class="pub-link" id="res-regiao">alterar região</button></p></div></div>
         ${listaPrincipal}
         ${emergencia && upas.length ? `<p class="rotulo pub-subtitulo">UPAs 24 horas — também atendem urgências e transferem ao hospital</p>
@@ -359,14 +420,15 @@ async function mostrar(dados) {
         </p>
       </div>
       <div class="card">
-        <div class="card-cab"><div><h3>O que entendemos do seu relato</h3></div>
+        <div class="card-cab"><div><h3>${DEMO ? "O que as regras reconheceram" : "O que entendemos do seu relato"}</h3></div>
           <span class="tag ${fonte === "ia" ? "tag-ia" : "tag-neutra"}">${fonte === "ia" ? "Interpretado com IA" : "Interpretação automática"}</span></div>
         <p class="resumo-tecnico">${esc(interp.resumo_tecnico)}</p>
         ${pendentes.length ? `<p class="rotulo" style="margin-top:14px">Ao ser atendido(a), vale informar:</p><ul class="lista-criterios">${pendentes.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
       </div>
     </div>
-    <p class="pub-aviso">Esta é uma orientação automática e não substitui a avaliação de um profissional de saúde. Ao chegar à unidade, você passará pelo acolhimento da equipe.</p>
-    <div style="display:flex;justify-content:center"><button class="btn btn-secundario" id="nova">Fazer outra consulta</button></div>`;
+    ${DEMO ? `<details class="card pub-criterios"><summary>Por que o protótipo respondeu assim?</summary><ul class="lista-criterios">${r.criterios.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
+    <p class="pub-aviso">${DEMO ? "Resultado de um caso fictício, gerado por regras que não foram validadas por profissionais de saúde. Não use para decidir onde buscar atendimento." : "Esta é uma orientação automática e não substitui a avaliação de um profissional de saúde. Ao chegar à unidade, você passará pelo acolhimento da equipe."}</p>
+    <div style="display:flex;justify-content:center"><button class="btn btn-secundario" id="nova">${DEMO ? "Escolher outro caso" : "Fazer outra consulta"}</button></div>`;
   resultado.classList.remove("oculto");
   form.classList.add("oculto");
   resultado.focus();

@@ -98,7 +98,7 @@ export async function render(el, ctx) {
       <div class="grade grade-kpi">
         ${kpi({ rotulo: "Pacientes atendidos", valor: fmtNum(ind.total), ic: "paciente" })}
         ${kpi({ rotulo: "Redirecionados", valor: fmtNum(ind.redirecionados), ic: "setas", cor: "azul" })}
-        ${kpi({ rotulo: "Otimização", valor: fmtPct(ind.otimizacaoPct), ic: "otimizacao", cor: "positivo" })}
+        ${kpi({ rotulo: "Menor complexidade", valor: fmtPct(ind.otimizacaoPct), ic: "otimizacao", cor: "positivo" })}
         ${kpi({ rotulo: "Economia potencial estimada", valor: fmtMoeda(ind.economia.potencial), ic: "economia", destaque: true })}
       </div>
       <div class="grade grade-2" style="margin-top:16px">
@@ -106,7 +106,7 @@ export async function render(el, ctx) {
         <div class="card" style="box-shadow:none"><div class="card-cab"><h3>Atendimentos por dia</h3></div><div class="grafico"><canvas id="g-rel-dia"></canvas></div></div>
       </div>
       <div class="card" style="box-shadow:none;margin-top:16px"><div class="card-cab"><h3>Comparação entre unidades de saúde</h3></div>
-        <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Unidade</th><th>Tipo</th><th class="num">Atendimentos</th><th class="num">Para menor complexidade</th><th class="num">% otimização</th><th class="num">Economia potencial</th></tr></thead>
+        <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Unidade</th><th>Tipo</th><th class="num">Atendimentos</th><th class="num">Para menor complexidade</th><th class="num">% menor complexidade</th><th class="num">Economia potencial</th></tr></thead>
         <tbody>${unidades.map((u) => `<tr><td>${esc(u.nome)}</td><td>${esc(ROTULO_TIPO_CURTO[u.tipo])}</td><td class="num">${fmtNum(u.total)}</td><td class="num">${fmtNum(u.menor)}</td><td class="num">${u.pct === null ? "n/a" : fmtPct(u.pct)}</td><td class="num">${fmtMoeda(u.economia)}</td></tr>`).join("")}</tbody></table></div></div>
       <div style="margin-top:16px">${aviso("info", "Notas metodológicas", `<p>Concordância com o protocolo: ${fmtPct(ind.concordancia.pct)}. Direcionados corretamente (entre ${fmtNum(ind.desfecho.conhecidos)} desfechos registrados): ${fmtPct(ind.desfecho.pct)}. A economia potencial é uma estimativa calculada com custos médios configurados e não representa economia comprovada${d.comprovada.length ? `; economia comprovada registrada no mês: ${fmtMoeda(d.comprovadaTotal)}` : ""}.</p>`)}</div>`
       : vazio("Sem atendimentos neste mês", "Escolha outro mês ou unidade.", "relatorios")}
@@ -151,7 +151,7 @@ export async function render(el, ctx) {
       ["Pacientes atendidos", ind.total], ["Pacientes redirecionados", ind.redirecionados],
       ...TIPOS.map((t) => [`Encaminhamentos para ${ROTULO_TIPO_CURTO[t]}`, ind.porDestino[t]]),
       ["Poderiam ser atendidos em menor complexidade", ind.menorComplexidade],
-      ["Otimização dos encaminhamentos (%)", ind.otimizacaoPct === null ? "—" : Number(ind.otimizacaoPct.toFixed(1))],
+      ["Direcionamento a menor complexidade (%)", ind.otimizacaoPct === null ? "—" : Number(ind.otimizacaoPct.toFixed(1))],
       ["Concordância com o protocolo (%)", ind.concordancia.pct === null ? "—" : Number(ind.concordancia.pct.toFixed(1))],
       ["Direcionados corretamente (%)", ind.desfecho.pct === null ? "—" : Number(ind.desfecho.pct.toFixed(1))],
       ["Economia potencial ESTIMADA (R$)", Number(ind.economia.potencial.toFixed(2))],
@@ -168,7 +168,7 @@ export async function render(el, ctx) {
     X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([["Indicador", "Valor"], ...resumo()]), "Resumo");
     X.utils.book_append_sheet(wb, X.utils.json_to_sheet(unidades.map((u) => ({
       Unidade: u.nome, Tipo: ROTULO_TIPO_CURTO[u.tipo], Atendimentos: u.total, "Para menor complexidade": u.menor,
-      "% otimização": u.pct === null ? "n/a" : Number(u.pct.toFixed(1)), "Economia potencial (R$)": Number(u.economia.toFixed(2)),
+      "% menor complexidade": u.pct === null ? "n/a" : Number(u.pct.toFixed(1)), "Economia potencial (R$)": Number(u.economia.toFixed(2)),
     }))), "Unidades");
     X.utils.book_append_sheet(wb, X.utils.json_to_sheet(linhasExportacao(d.atendimentos, d.config)), "Atendimentos");
     X.writeFile(wb, `${nome}.xlsx`);
