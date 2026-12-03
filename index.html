@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FluxoSaúde · Onde devo ser atendido?</title>
-  <meta name="description" content="Descreva o que está sentindo e descubra se deve procurar a UBS (posto de saúde), a UPA, o hospital ou o serviço de emergência.">
+  <title>FluxoSaúde · Demonstração acadêmica</title>
+  <meta name="description" content="Demonstração acadêmica do protótipo FluxoSaúde com casos fictícios. Não use para decidir onde buscar atendimento.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,13 +23,18 @@
 
   <section class="pub-hero">
     <div class="pub-largura">
-      <h1>Onde devo buscar atendimento?</h1>
-      <p>Conte o que você está sentindo, do seu jeito. Vamos indicar se o melhor lugar é o <strong>posto de saúde (UBS)</strong>, a <strong>UPA</strong>, o <strong>hospital</strong> ou o <strong>serviço de emergência</strong>.</p>
+      <h1 id="titulo-hero">Demonstração do protótipo FluxoSaúde</h1>
+      <p id="texto-hero">Protótipo acadêmico (TCC de Engenharia da Computação). Escolha um <strong>caso fictício</strong> para ver como as regras do protótipo respondem, inclusive nos casos em que elas falham.</p>
     </div>
   </section>
 
   <main class="pub-largura pub-principal">
     <a class="pub-192" href="tel:192">Emergência? Ligue <strong>192</strong> (SAMU)</a>
+
+    <div class="pub-aviso-demo" id="aviso-demo" role="note">
+      <strong>Não use este site para decidir onde buscar atendimento.</strong>
+      <p>Esta ferramenta é um protótipo acadêmico destinado à demonstração de funcionalidades digitais de organização do fluxo de atendimento. Não realiza diagnósticos, não substitui a avaliação de profissionais de saúde e não deve ser utilizada para decidir onde procurar atendimento. Nesta demonstração só é possível escolher casos fictícios. Se você está sentindo algo, procure a UBS, a UPA ou o pronto-socorro. Em emergência, ligue 192.</p>
+    </div>
 
     <form class="card pub-form" id="form" novalidate>
       <div class="pub-regiao" id="regiao-barra">
@@ -42,6 +47,13 @@
           <button type="button" class="btn btn-primario btn-sm" id="regiao-salvar">Usar esta cidade</button>
         </div>
       </div>
+      <fieldset class="campo pub-casos" id="entrada-demo">
+        <legend class="pub-rotulo">Escolha um caso fictício</legend>
+        <p class="kpi-nota">Os textos abaixo foram inventados para teste. Nesta demonstração não é possível escrever o próprio relato, e nada do que você escolhe é gravado.</p>
+        <div class="pub-casos-lista" id="casos-lista"></div>
+      </fieldset>
+
+      <div class="oculto" id="entrada-livre">
       <label class="campo">
         <span class="pub-rotulo">O que você está sentindo? Escreva ou fale.</span>
         <textarea class="entrada" name="relato" id="relato" rows="4" maxlength="1000" required
@@ -60,9 +72,10 @@
         <button type="button" data-exemplo="Minha barriga tá doendo e estou vomitando">dor de barriga e vômito</button>
         <button type="button" data-exemplo="Preciso tomar vacina">vacina</button>
       </div>
+      </div>
       <div id="alertas" aria-live="assertive"></div>
 
-      <div class="grade-form">
+      <div class="grade-form oculto" id="campos-opcionais">
         <label class="campo"><span>Idade (opcional)</span>
           <select class="entrada" name="faixa">
             <option value="">Prefiro não informar</option>
@@ -81,7 +94,7 @@
         </fieldset>
       </div>
 
-      <button class="btn btn-primario pub-enviar" type="submit" id="btn-enviar">Ver onde ser atendido</button>
+      <button class="btn btn-primario pub-enviar" type="submit" id="btn-enviar">Ver resposta do protótipo</button>
     </form>
 
     <section id="resultado" class="oculto" aria-live="polite" tabindex="-1"></section>
@@ -96,14 +109,15 @@
         <div class="card"><span class="tag tag-HOSPITAL">Hospital</span><h3>Alta complexidade</h3>
           <p>Casos graves, cirurgias, internação, terapia intensiva e tratamentos especializados.</p></div>
       </div>
-      <p class="pub-aviso">Esta orientação não substitui a avaliação de um profissional de saúde. Em caso de dúvida ou piora, procure atendimento. Em emergência, ligue 192.</p>
+      <p class="pub-aviso">Este protótipo não substitui a avaliação de um profissional de saúde. Em caso de dúvida ou piora, procure atendimento. Em emergência, ligue 192.</p>
     </section>
   </main>
 
   <footer class="pub-rodape">
     <div class="pub-largura">
-      <span>FluxoSaúde · Rede pública de saúde</span>
-      <span>As consultas são registradas sem identificação pessoal, apenas para melhorar o atendimento da rede.</span>
+      <span>FluxoSaúde · Protótipo acadêmico (Uniube)</span>
+      <span id="rodape-dados">Demonstração com casos fictícios: nenhuma escolha é gravada e nenhum texto é enviado a serviços de IA.</span>
+      <a href="privacidade.html">Aviso de privacidade</a>
       <a href="entrar.html">Área restrita</a>
     </div>
   </footer>

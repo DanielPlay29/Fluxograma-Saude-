@@ -1,0 +1,19 @@
+{
+  "name": "fluxosaude",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Protótipo acadêmico de orientação informativa sobre caminhos de atendimento no SUS (TCC Engenharia da Computação, Uniube). Não usar para decisões assistenciais.",
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "test": "bash scripts/rodar_testes.sh",
+    "test:unit": "bash scripts/rodar_testes.sh unit",
+    "test:servidor": "bash scripts/rodar_testes.sh ia",
+    "test:db": "bash scripts/rodar_testes.sh db",
+    "test:e2e": "bash scripts/rodar_testes.sh e2e",
+    "cenarios": "node avaliacao/exportar_regras.mjs && node avaliacao/executar_cenarios.mjs",
+    "cenarios:ia": "node --experimental-strip-types avaliacao/executar_cenarios.mjs --ia --repeticoes 3",
+    "metricas": "node avaliacao/calcular_metricas.mjs",
+    "voz": "node avaliacao/comparar_voz.mjs"
+  }
+}
